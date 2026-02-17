@@ -4,6 +4,7 @@ import {
   reverseStr,
   calculator,
   caesarCipher,
+  analyzeArray,
  } from "./functions.js";
 
 test("adds 1 + 2 to equal 3", () => {
@@ -30,4 +31,13 @@ test("takes a string and a shift factor and returns it with each character shift
   expect(caesarCipher("xyz", 3)).toMatch(/abc/);
   expect(caesarCipher('HeLLo', 3)).toMatch(/KhOOr/);
   expect(caesarCipher('Hello, World!', 3)).toMatch(/Khoor, Zruog!/);
+});
+
+test("takes an array of numbers and returns an object with properties", () => {
+  expect(analyzeArray([1,8,3,4,2,6])).toEqual({
+    average: 4,
+    min: 1,
+    max: 8,
+    length: 6
+  });
 });

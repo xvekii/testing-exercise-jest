@@ -49,7 +49,7 @@ function transformLetters(str, shift) {
     }
   });
   const switchedCharsArr = shiftedArrNumCodes.map((chCode) => String.fromCharCode(chCode));
-  
+
   return switchedCharsArr.join("");
 }  
 
@@ -76,5 +76,21 @@ function checkShift(num, shift, topLimit, btmLimit) {
     return (shiftedNum - topLimit) + btmLimit - 1;
   } else {
     return shiftedNum;
+  }
+}
+
+export function analyzeArray(arr) {
+  const length = arr.length;
+  let arrSum = arr.reduce((acc, curr) => acc + curr, 0);
+  const average = arrSum / length;
+
+  const min = Math.min(...arr);
+  const max = Math.max(...arr);
+
+  return {
+    average,
+    min,
+    max,
+    length,
   }
 }
